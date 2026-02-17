@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Flyer Print Button</title>
+
+  <style>
+    /* Basic flyer styling */
+    #flyer {
+      width: 210mm;              /* A4 width */
+      min-height: 297mm;         /* A4 height */
+      padding: 20mm;
+      margin: 0 auto;
+      box-sizing: border-box;
+      border: 1px solid #000;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Only show flyer when printing, hide the button */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #flyer, #flyer * {
+        visibility: visible;
+      }
+      #flyer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        border: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Button that triggers printing -->
+  <button onclick="printFlyer()">Print flyer</button>
+
+  <!-- Your flyer content -->
+  <div id="flyer">
+    <h1>Event Title</h1>
+    <h2>Subheading or slogan</h2>
+    <p>Date: 25 March 2026</p>
+    <p>Time: 7:00 PM</p>
+    <p>Location: Your Venue Here</p>
+    <p>Extra details about the event go here.</p>
+  </div>
+
+  <script>
+    function printFlyer() {
+      window.print();  // opens the browser’s print dialog
+    }
+  </script>
+
+</body>
+</html>
